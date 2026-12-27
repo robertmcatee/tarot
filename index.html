@@ -58,7 +58,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1;margin:0}
 }
 /* a dealt card */
 .slot{min-width:0}
-.flip{position:relative;aspect-ratio:2/3;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1);cursor:pointer}
+.flip{position:relative;aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1);cursor:pointer}
 .slot.up .flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}
 .face.back{background:var(--indigo2);border:2px solid var(--gold);
@@ -76,13 +76,14 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1;margin:0}
 .tile::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--gold-dim);border-radius:6px;pointer-events:none}
 .tile::after{content:"";position:absolute;inset:9px;border:1px solid rgba(154,125,36,.45);border-radius:4px;pointer-events:none}
 .tile .arc{font-size:8.5cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);font-weight:700;text-align:center}
-.tile .big{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:44cqw;line-height:1;color:var(--indigo);text-align:center}
+.tile .big{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:34cqw;line-height:1;color:var(--indigo);text-align:center}
 .tile .big svg{width:52cqw;height:52cqw;display:block}
 .tile .big.long{font-size:26cqw}
-.tile .fname{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:8cqw;letter-spacing:0;
+.tile .fname{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:7.2cqw;letter-spacing:0;white-space:nowrap;
   text-transform:uppercase;text-align:center;line-height:1.12;color:var(--card-ink)}
 .pos{margin-top:7px;text-align:center;font-size:clamp(9.5px,2.6vw,12px);font-weight:700;letter-spacing:.06em;
   text-transform:uppercase;color:var(--gold2);white-space:nowrap}
+.staff .pos{white-space:normal;line-height:1.3}
 .pos small{display:block;color:var(--muted);font-weight:600;letter-spacing:.03em;text-transform:none;font-size:.92em;white-space:normal}
 /* gallery */
 .gallery{margin-top:52px}
@@ -90,7 +91,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1;margin:0}
 .gallery .sub{text-align:center;color:var(--muted);font-size:14px;margin:6px auto 18px;max-width:56ch}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:12px}
 .gcard{appearance:none;background:none;border:none;padding:0;cursor:pointer;font:inherit;text-align:center;min-height:44px}
-.gface{position:relative;display:block;aspect-ratio:2/3;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:var(--parch)}
+.gface{position:relative;display:block;aspect-ratio:4/5;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:var(--parch)}
 .gface .frontIn{position:absolute;inset:0}
 .gname{display:block;margin-top:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--parch);line-height:1.25}
 .gcard:hover .gface{border-color:var(--gold2)}
@@ -101,7 +102,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1;margin:0}
   border:2.5px solid var(--gold);border-bottom:none;border-radius:14px 14px 0 0;padding:20px 20px 26px;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
 @media(min-width:700px){#panelWrap{place-items:center;padding:20px}.panel{border-bottom:2.5px solid var(--gold);border-radius:14px}}
 .panel .prow{display:flex;gap:16px;align-items:flex-start}
-.panel .pface{flex:0 0 108px;position:relative;aspect-ratio:2/3;border:2px solid var(--gold);border-radius:7px;overflow:hidden;background:var(--parch)}
+.panel .pface{flex:0 0 108px;position:relative;aspect-ratio:4/5;border:2px solid var(--gold);border-radius:7px;overflow:hidden;background:var(--parch)}
 .panel .pface .frontIn{position:absolute;inset:0}
 .panel.rev .pface .frontIn{transform:rotate(180deg)}
 .panel h3{font-size:27px;font-weight:900;line-height:1.05}
@@ -139,8 +140,8 @@ footer{margin-top:44px;border-top:1.5px solid var(--indigo3);padding-top:14px;di
 
   <section class="gallery">
     <h2>La Baraja — The Deck</h2>
-    <p class="sub">All seventy-eight, majors first, then the four suits. Art lands card by card;
-    until it does, each card wears its numeral or suit. Tap any card to read it.</p>
+    <p class="sub">All seventy-eight, majors first, then the four suits — every one painted
+    in the Insular hand. Tap any card to read it.</p>
     <div class="ggrid" id="gallery"></div>
   </section>
 
@@ -289,7 +290,7 @@ for(const sk of ["wands","cups","swords","pentacles"]){
 /* ---------- card faces ---------- */
 function tileHTML(c){
   const big=c.suit?SUITSVG[c.suit]:c.mark;
-  return `<div class="tile"><div class="arc">${c.arc}</div><div class="big${!c.suit&&c.mark.length>4?' long':''}">${big}</div><div class="fname">${c.n}</div></div>`;
+  return `<div class="tile"><div class="arc">${c.arc}</div><div class="big${!c.suit&&c.mark.length>3?' long':''}">${big}</div><div class="fname">${c.n}</div></div>`;
 }
 function faceHTML(c){
   return `<div class="frontIn">${tileHTML(c)}<img src="art/${c.s}.png" alt="" loading="lazy" onerror="this.remove()"></div>`;
@@ -335,7 +336,7 @@ function deal(type){
     const cmk=(parent,pos,sub,cls)=>{const el=mk(parent,pos,sub,cls);cells[pos]=el;return el};
     cmk(cross,"5 · Crown","what crowns it","c-crown");
     cmk(cross,"4 · Recent Past","passing away","c-past");
-    const center=cmk(cross,"1 · Present","the heart of it","c-center");
+    const center=cmk(cross,"1 · Present","the heart of it — the Challenge crosses it","c-center");
     cmk(cross,"6 · Near Future","approaching","c-future");
     cmk(cross,"3 · Foundation","what lies beneath","c-found");
     const chal=document.createElement("div"); chal.className="slot challenge";

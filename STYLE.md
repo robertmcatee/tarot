@@ -32,9 +32,12 @@ Gospels. (House usage: "Insular," not "Celtic.")
   mock-ups before the full run.
 
 ## Production
-- Generate portrait; process with `~/workspace/tarot-process.py`:
-  never crop — pad to a 1000×1500 (2:3) canvas with the painting's own
-  corner vellum colour, palette-quantise to 192 colours, save as
-  `art/<slug>.png`.
+- Generate portrait (the generator's native output is 1408×1760, 4:5);
+  process with `~/workspace/tarot-process.py`: trim the vellum bands to
+  the painting's own edge, scale the painting to fill a 1200×1500 (4:5)
+  canvas, palette-quantise to 192 colours, save as `art/<slug>.png`.
+  Every card's painting must fill the frame — the 2026-12-27 fault was
+  padding 4:5 paintings into 2:3 files, which left them floating at
+  uneven heights; the deck's shape is 4:5 because the art is.
 - Every generated card is read full-size by Muse before it commits.
-- Card frames in the app are aspect-ratio 2/3 to match.
+- Card frames in the app are aspect-ratio 4/5 to match.
