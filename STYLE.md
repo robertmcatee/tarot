@@ -59,7 +59,10 @@ and the page remembers the choice. Art lives under `art/<deck>/`.
   c. 1000, the manner of the Benedictional of St Æthelwold: a feathery
   acanthus border in gold, deep blue, crimson and soft green with birds
   among the leaves; scenes of graceful figures with wind-blown fluttering
-  drapery, fine ink line and soft colour washes. Generated inside its one
-  acanthus frame by the same method as the Hiberno-Saxon deck's frame:
-  every card painted within the frame, filling its window edge to edge,
-  trimmed to the frame's outer edge, set at 1200x1500.
+  drapery, fine ink line and soft colour washes. Construction, settled
+  2026-12-27 after the generated borders drifted: scenes are generated
+  inside the frame, then each scene is cut out of its own repainted frame
+  and the ONE master acanthus frame is laid over it in code — the border
+  is the same pixels on all 78 cards (verified: max border diff 0),
+  scenes whole, cards 1200x1500. The same rule governs any future deck:
+  a generator never holds a border; one master frame, composited.

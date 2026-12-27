@@ -304,7 +304,7 @@ let DECK_ID="hiberno-saxon";
 try{ const saved=localStorage.getItem("tarot-deck"); if(saved==="winchester"||saved==="hiberno-saxon") DECK_ID=saved; }catch(e){}
 const DECK_NAMES={"hiberno-saxon":"Hiberno-Saxon","winchester":"Winchester"};
 function faceHTML(c){
-  return `<div class="frontIn">${tileHTML(c)}<img src="art/${DECK_ID}/${c.s}.png?v=9" alt="" loading="lazy" onerror="this.remove()"></div>`;
+  return `<div class="frontIn">${tileHTML(c)}<img src="art/${DECK_ID}/${c.s}.png?v=10" alt="" loading="lazy" onerror="this.remove()"></div>`;
 }
 function slotHTML(pos,sub){
   return `<div class="flip"><div class="face back">${BACKSVG}</div><div class="face front"></div></div>`+
