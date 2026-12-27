@@ -66,3 +66,18 @@ and the page remembers the choice. Art lives under `art/<deck>/`.
   is the same pixels on all 78 cards (verified: max border diff 0),
   scenes whole, cards 1200x1500. The same rule governs any future deck:
   a generator never holds a border; one master frame, composited.
+- **Old Saxon** — `art/old-saxon/`. The earliest Anglo-Saxon manner,
+  c. 680, before the Insular flowering: Sutton Hoo metalwork made into a
+  frame — gold Style II ribbon beasts with garnet-red cloisonné insets
+  and blue-and-white millefiori chequer edging on a deep purple ground,
+  garnet bosses at the corners. Scenes stiff and iconic: frontal or
+  strict profile, large heads, drapery as patterned panels, flat grounds
+  of purple, gold and deep blue in bands. The frame is tall and narrow,
+  so on the card it stands centred at full height with vellum at the
+  sides — a jewelled plaque on a manuscript page. Same settled
+  construction: scenes cut from their own repainted frames, the one
+  master frame composited in code, centred with equal top and bottom
+  margins, border identical on all 78 (verified: max border diff 0).
+
+Deck order in the switcher is the order of the schools: Old Saxon,
+Hiberno-Saxon, Winchester.
