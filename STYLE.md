@@ -43,3 +43,7 @@ Gospels. (House usage: "Insular," not "Celtic.")
   uneven heights; the deck's shape is 4:5 because the art is.
 - Every generated card is read full-size by Muse before it commits.
 - Card frames in the app are aspect-ratio 4/5 to match.
+
+## The One Frame
+
+Every card wears the same master frame (frame 2, kept at ~/workspace/tarot-frame/master-frame.png): one Insular knotwork border with beast-head terminals and spiral corner roundels, generated once and composited over all 78 paintings. Each painting is set inside the frame's window (812x1112 at 194,194 on the 1200x1500 card); the paintings' own borders sit under the frame. Card size, frame, window, and margins are identical across the deck by construction.
