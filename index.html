@@ -293,7 +293,7 @@ function tileHTML(c){
   return `<div class="tile"><div class="arc">${c.arc}</div><div class="big${!c.suit&&c.mark.length>3?' long':''}">${big}</div><div class="fname">${c.n}</div></div>`;
 }
 function faceHTML(c){
-  return `<div class="frontIn">${tileHTML(c)}<img src="art/${c.s}.png?v=5" alt="" loading="lazy" onerror="this.remove()"></div>`;
+  return `<div class="frontIn">${tileHTML(c)}<img src="art/${c.s}.png?v=6" alt="" loading="lazy" onerror="this.remove()"></div>`;
 }
 function slotHTML(pos,sub){
   return `<div class="flip"><div class="face back">${BACKSVG}</div><div class="face front"></div></div>`+
