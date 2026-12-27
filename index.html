@@ -78,6 +78,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1;margin:0}
 .tile .arc{font-size:8.5cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);font-weight:700;text-align:center}
 .tile .big{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:44cqw;line-height:1;color:var(--indigo);text-align:center}
 .tile .big svg{width:52cqw;height:52cqw;display:block}
+.tile .big.long{font-size:26cqw}
 .tile .fname{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:8cqw;letter-spacing:0;
   text-transform:uppercase;text-align:center;line-height:1.12;color:var(--card-ink)}
 .pos{margin-top:7px;text-align:center;font-size:clamp(9.5px,2.6vw,12px);font-weight:700;letter-spacing:.06em;
@@ -288,7 +289,7 @@ for(const sk of ["wands","cups","swords","pentacles"]){
 /* ---------- card faces ---------- */
 function tileHTML(c){
   const big=c.suit?SUITSVG[c.suit]:c.mark;
-  return `<div class="tile"><div class="arc">${c.arc}</div><div class="big">${big}</div><div class="fname">${c.n}</div></div>`;
+  return `<div class="tile"><div class="arc">${c.arc}</div><div class="big${!c.suit&&c.mark.length>4?' long':''}">${big}</div><div class="fname">${c.n}</div></div>`;
 }
 function faceHTML(c){
   return `<div class="frontIn">${tileHTML(c)}<img src="art/${c.s}.png" alt="" loading="lazy" onerror="this.remove()"></div>`;
