@@ -47,3 +47,19 @@ Gospels. (House usage: "Insular," not "Celtic.")
 ## The One Frame
 
 Every card is generated inside the one master frame (frame 2): the frame image is given to the generator, which keeps the border and paints the scene in its window, filling the window completely from edge to edge. Card size, frame, window, and margins are therefore identical across the deck by construction — no cropping, no fitting, no composited borders. Each finished card is trimmed to the frame's outer edge and set at 1200x1500.
+
+## The decks (2026-12-27)
+
+The site carries more than one deck; the reader picks with the Deck switch
+and the page remembers the choice. Art lives under `art/<deck>/`.
+
+- **Hiberno-Saxon** — `art/hiberno-saxon/`. The Insular deck above: knotwork
+  frame, Kells/Lindisfarne manner.
+- **Winchester** — `art/winchester/`. Anglo-Saxon Winchester school,
+  c. 1000, the manner of the Benedictional of St Æthelwold: a feathery
+  acanthus border in gold, deep blue, crimson and soft green with birds
+  among the leaves; scenes of graceful figures with wind-blown fluttering
+  drapery, fine ink line and soft colour washes. Generated inside its one
+  acanthus frame by the same method as the Hiberno-Saxon deck's frame:
+  every card painted within the frame, filling its window edge to edge,
+  trimmed to the frame's outer edge, set at 1200x1500.
