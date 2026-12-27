@@ -46,4 +46,4 @@ Gospels. (House usage: "Insular," not "Celtic.")
 
 ## The One Frame
 
-Every card wears the same master frame (frame 2, kept at ~/workspace/tarot-frame/master-frame.png): one Insular knotwork border with beast-head terminals and spiral corner roundels, generated once and composited over all 78 paintings. Each painting is set inside the frame's window (812x1112 at 194,194 on the 1200x1500 card); the paintings' own borders sit under the frame. Card size, frame, window, and margins are identical across the deck by construction.
+Every card is generated inside the one master frame (frame 2): the frame image is given to the generator, which keeps the border and paints the scene in its window, filling the window completely from edge to edge. Card size, frame, window, and margins are therefore identical across the deck by construction — no cropping, no fitting, no composited borders. Each finished card is trimmed to the frame's outer edge and set at 1200x1500.
