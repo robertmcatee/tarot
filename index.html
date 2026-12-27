@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Tarot — robertmcatee.net</title>
+<style>
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{
+  --ink:#12101f; --indigo:#1b1740; --indigo2:#262058; --indigo3:#322a6e;
+  --gold:#c9a227; --gold2:#e6c96a; --gold-dim:#9a7d24;
+  --parch:#f3ead3; --parch2:#e9dcbc; --card-ink:#241d33;
+  --muted:#a79fd0; --shadow:5px 5px 0 rgba(0,0,0,.45);
+}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--indigo);color:var(--parch);font-family:Inter,system-ui,sans-serif;line-height:1.5;
+  background-image:radial-gradient(1100px 500px at 50% -80px,var(--indigo3),transparent 70%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1;margin:0}
+.hero{text-align:center;padding:30px 10px 4px}
+.hero .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.hero h1{font-size:clamp(54px,11vw,104px);font-weight:900;letter-spacing:.04em;color:var(--parch)}
+.hero h1 .star{color:var(--gold)}
+.hero p{max-width:60ch;margin:12px auto 0;color:var(--muted);font-size:16px}
+.hero p strong{color:var(--parch)}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:24px 0 6px}
+.btn{appearance:none;border:2px solid var(--gold);background:transparent;color:var(--gold2);
+  padding:11px 16px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;min-height:48px;letter-spacing:.02em}
+.btn:hover{background:rgba(201,162,39,.12)}
+.btn.primary{background:var(--gold);color:var(--ink)}
+.btn.primary:hover{background:var(--gold2)}
+.btn:active{transform:translate(1px,1px)}
+.status{text-align:center;color:var(--muted);font-size:14.5px;min-height:24px;margin:10px auto 4px;max-width:64ch}
+.status b{color:var(--gold2)}
+/* reading area */
+.reading{margin-top:14px;min-height:200px}
+.spread-one{display:flex;justify-content:center}
+.spread-one .slot{width:min(250px,64vw)}
+.spread-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:0 auto}
+.cross-wrap{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.cross{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(430px,100%)}
+.cross .c-crown{grid-column:2;grid-row:1}
+.cross .c-past{grid-column:1;grid-row:2}
+.cross .c-center{grid-column:2;grid-row:2;position:relative}
+.cross .c-future{grid-column:3;grid-row:2}
+.cross .c-found{grid-column:2;grid-row:3}
+.cross .challenge{position:absolute;inset:0;transform:rotate(90deg) scale(.94);z-index:3}
+.staff{display:grid;grid-template-columns:1fr;gap:9px;width:118px}
+@media(max-width:680px){
+  .cross-wrap{flex-direction:column;align-items:center}
+  .staff{grid-template-columns:repeat(4,1fr);width:100%;max-width:430px}
+  .pos{font-size:9px;letter-spacing:.02em}
+}
+/* a dealt card */
+.slot{min-width:0}
+.flip{position:relative;aspect-ratio:2/3;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1);cursor:pointer}
+.slot.up .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}
+.face.back{background:var(--indigo2);border:2px solid var(--gold);
+  background-image:repeating-linear-gradient(45deg,rgba(201,162,39,.13) 0 2px,transparent 2px 15px),repeating-linear-gradient(-45deg,rgba(201,162,39,.13) 0 2px,transparent 2px 15px);
+  display:grid;place-items:center;box-shadow:var(--shadow)}
+.face.back .medal{width:58%;opacity:.95}
+.face.front{background:var(--parch);border:2px solid var(--gold);transform:rotateY(180deg);box-shadow:var(--shadow)}
+.frontIn{position:absolute;inset:0;container-type:inline-size}
+.slot.rev .frontIn{transform:rotate(180deg)}
+.frontIn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* fallback tile (shown until art lands) */
+.tile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:7% 6%;color:var(--card-ink);background:
+  linear-gradient(var(--parch),var(--parch)) padding-box}
+.tile::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--gold-dim);border-radius:6px;pointer-events:none}
+.tile::after{content:"";position:absolute;inset:9px;border:1px solid rgba(154,125,36,.45);border-radius:4px;pointer-events:none}
+.tile .arc{font-size:8.5cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);font-weight:700;text-align:center}
+.tile .big{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:44cqw;line-height:1;color:var(--indigo);text-align:center}
+.tile .big svg{width:52cqw;height:52cqw;display:block}
+.tile .fname{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:8cqw;letter-spacing:0;
+  text-transform:uppercase;text-align:center;line-height:1.12;color:var(--card-ink)}
+.pos{margin-top:7px;text-align:center;font-size:clamp(9.5px,2.6vw,12px);font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gold2);white-space:nowrap}
+.pos small{display:block;color:var(--muted);font-weight:600;letter-spacing:.03em;text-transform:none;font-size:.92em;white-space:normal}
+/* gallery */
+.gallery{margin-top:52px}
+.gallery h2{font-size:30px;font-weight:900;color:var(--parch);text-align:center}
+.gallery .sub{text-align:center;color:var(--muted);font-size:14px;margin:6px auto 18px;max-width:56ch}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:12px}
+.gcard{appearance:none;background:none;border:none;padding:0;cursor:pointer;font:inherit;text-align:center;min-height:44px}
+.gface{position:relative;display:block;aspect-ratio:2/3;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:var(--parch)}
+.gface .frontIn{position:absolute;inset:0}
+.gname{display:block;margin-top:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--parch);line-height:1.25}
+.gcard:hover .gface{border-color:var(--gold2)}
+/* meaning panel */
+#panelWrap{position:fixed;inset:0;background:rgba(10,8,24,.72);display:grid;place-items:end center;z-index:50;padding:0}
+#panelWrap[hidden]{display:none}
+.panel{background:var(--parch);color:var(--card-ink);width:min(680px,100%);max-height:88vh;overflow:auto;
+  border:2.5px solid var(--gold);border-bottom:none;border-radius:14px 14px 0 0;padding:20px 20px 26px;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
+@media(min-width:700px){#panelWrap{place-items:center;padding:20px}.panel{border-bottom:2.5px solid var(--gold);border-radius:14px}}
+.panel .prow{display:flex;gap:16px;align-items:flex-start}
+.panel .pface{flex:0 0 108px;position:relative;aspect-ratio:2/3;border:2px solid var(--gold);border-radius:7px;overflow:hidden;background:var(--parch)}
+.panel .pface .frontIn{position:absolute;inset:0}
+.panel.rev .pface .frontIn{transform:rotate(180deg)}
+.panel h3{font-size:27px;font-weight:900;line-height:1.05}
+.panel .meta{margin-top:5px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim)}
+.panel .kw{margin-top:10px;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:16.5px}
+.panel .mean{margin-top:6px;font-size:15.5px;line-height:1.55}
+.panel .revblock{margin-top:14px;border-top:1.5px solid var(--parch2);padding-top:10px}
+.panel .revblock .meta{margin-top:0}
+.panel .revblock .kw{font-size:15px;margin-top:6px}
+.panel .revblock .mean{font-size:14.5px}
+.pclose{appearance:none;float:right;border:2px solid var(--card-ink);background:var(--card-ink);color:var(--parch);
+  width:44px;height:44px;font-size:19px;font-weight:700;cursor:pointer;border-radius:50%;line-height:1}
+footer{margin-top:44px;border-top:1.5px solid var(--indigo3);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">A game of the house · Seventy-eight cards</div>
+    <h1>TAR<span class="star">✶</span>T</h1>
+    <p>Draw a card for the day, lay three for past, present, and future, or take the full
+    <strong>Celtic Cross</strong>. Shuffle, tap a card to turn it, tap it again to read it.
+    About a third of the deck falls reversed — read those upside down and all.</p>
+  </header>
+
+  <div class="controls">
+    <button class="btn" id="btnOne">Draw one</button>
+    <button class="btn" id="btnThree">Three cards</button>
+    <button class="btn" id="btnCross">Celtic Cross</button>
+    <button class="btn primary" id="btnNew">New reading</button>
+  </div>
+  <p class="status" id="status">Choose a spread above — or take <b>Draw one</b> for the card of the day.</p>
+
+  <main class="reading" id="reading" aria-live="polite"></main>
+
+  <section class="gallery">
+    <h2>La Baraja — The Deck</h2>
+    <p class="sub">All seventy-eight, majors first, then the four suits. Art lands card by card;
+    until it does, each card wears its numeral or suit. Tap any card to read it.</p>
+    <div class="ggrid" id="gallery"></div>
+  </section>
+
+  <footer>
+    <span>Tarot — a game of the house.</span>
+    <span>Meanings written for this deck; the cards keep their traditional names.</span>
+  </footer>
+</div>
+
+<div id="panelWrap" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <button class="pclose" id="pClose" aria-label="Close">✕</button>
+    <div class="prow">
+      <div class="pface" id="pFace"></div>
+      <div>
+        <h3 id="pName"></h3>
+        <div class="meta" id="pMeta"></div>
+        <div class="kw" id="pKw"></div>
+        <p class="mean" id="pMean"></p>
+      </div>
+    </div>
+    <div class="revblock" id="pRevBlock" hidden>
+      <div class="meta">Reversed</div>
+      <div class="kw" id="pRevKw"></div>
+      <p class="mean" id="pRevMean"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const ROMAN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const SUITSVG={
+wands:`<svg viewBox="0 0 100 100" fill="none" stroke="#241d33" stroke-width="4" stroke-linecap="round"><path d="M50 92 V36"/><path d="M50 36 C50 23 43 16 32 13 C34 26 41 33 50 36Z" fill="#c9a227" stroke="none"/><path d="M50 48 C50 37 56 30 66 27 C65 38 59 45 50 48Z" fill="#c9a227" stroke="none"/></svg>`,
+cups:`<svg viewBox="0 0 100 100" fill="none" stroke="#241d33" stroke-width="4" stroke-linecap="round"><path d="M27 20 H73 C73 43 63 55 50 55 C37 55 27 43 27 20Z"/><path d="M50 55 V72"/><path d="M41 72 H59 L62 85 H38 Z"/></svg>`,
+swords:`<svg viewBox="0 0 100 100" fill="none" stroke="#241d33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L56 18 V56 H44 V18 Z"/><path d="M31 62 H69"/><path d="M50 62 V75"/><circle cx="50" cy="83" r="4.5"/></svg>`,
+pentacles:`<svg viewBox="0 0 100 100" fill="none" stroke="#241d33" stroke-width="4" stroke-linejoin="round"><circle cx="50" cy="50" r="35"/><polygon points="50,20 67.6,74.3 21.5,40.7 78.5,40.7 32.4,74.3"/></svg>`};
+const BACKSVG=`<svg class="medal" viewBox="0 0 100 100" fill="none" stroke="#c9a227" stroke-width="2.5"><circle cx="50" cy="50" r="30"/><path d="M60 32a21 21 0 1 0 0 36a16.5 16.5 0 1 1 0-36z" fill="#c9a227" stroke="none"/><path d="M50 6v8M50 86v8M6 50h8M86 50h8M19 19l5 5M76 76l5 5M81 19l-5 5M24 76l-5 5"/></svg>`;
+/* Meanings are this deck's own wording: k/upright keywords, u upright sentence, rk reversed keywords, r reversed sentence. */
+const MAJORS=[
+{n:"The Fool",s:"the-fool",k:"beginnings · spontaneity · trust",u:"A step into the unknown is favoured; carry little, look up, and let the road teach you.",rk:"hesitation · recklessness · folly",r:"Pause before the leap — check what you are carrying, and what you have refused to see."},
+{n:"The Magician",s:"the-magician",k:"skill · willpower · resources",u:"You already hold every tool the task requires; put them on the table and begin.",rk:"trickery · scattered focus · doubt",r:"Talent without direction curdles — beware a slick pitch, including your own."},
+{n:"The High Priestess",s:"the-high-priestess",k:"intuition · mystery · patience",u:"The answer is not being withheld from you; it is ripening. Listen more than you ask.",rk:"secrets · surface noise · withdrawal",r:"You are ignoring the quiet signal in favour of the loud one; withdraw and listen again."},
+{n:"The Empress",s:"the-empress",k:"abundance · nurture · creativity",u:"What you tend grows. Feed the work, the home, or the child of your mind, and it will feed you back.",rk:"smothering · creative block · neglect",r:"Care has tipped into control, or the garden has gone unwatered — return to tending, gently."},
+{n:"The Emperor",s:"the-emperor",k:"structure · authority · stability",u:"Build the frame and the picture will hold: set the rule, keep the boundary, do the paperwork.",rk:"rigidity · domination · disorder",r:"Order has become a cage, or there is no order at all; loosen one bolt, or tighten one."},
+{n:"The Hierophant",s:"the-hierophant",k:"tradition · teaching · belonging",u:"The old road exists because it works; learn the rite before you improvise on it.",rk:"rebellion · dogma · empty ritual",r:"Question the rule you inherited — respectfully, but question it; or find the teacher you actually trust."},
+{n:"The Lovers",s:"the-lovers",k:"union · choice · harmony",u:"A real choice of the heart is in front of you; choose the person or path you can stand behind wholly.",rk:"discord · temptation · imbalance",r:"Something is out of tune between desire and values; do not sign, wed, or promise until it is tuned."},
+{n:"The Chariot",s:"the-chariot",k:"victory · direction · momentum",u:"Take the reins of both horses at once; the way forward is through, and speed serves you now.",rk:"loss of control · delay · aggression",r:"The cart pulls two ways at once — stop, realign the team, then move."},
+{n:"Strength",s:"strength",k:"courage · patience · gentle power",u:"The lion is not slain but befriended; steady kindness will do what force cannot.",rk:"self-doubt · raw feeling · impatience",r:"Your temper or your fear is holding the leash; breathe before you answer either one."},
+{n:"The Hermit",s:"the-hermit",k:"solitude · seeking · inner light",u:"Withdraw on purpose. The lamp you need is lit only in quiet, and only you can carry it.",rk:"isolation · stubbornness · the lost path",r:"Solitude has soured into hiding, or you refuse needed counsel; come down from the mountain a while."},
+{n:"Wheel of Fortune",s:"wheel-of-fortune",k:"fortune · cycles · the turning point",u:"The wheel is turning whether you push it or not; ride the change instead of bracing against it.",rk:"ill luck · resistance · setback",r:"A run of ill weather is not a verdict on you; hold on — the wheel has never once stopped."},
+{n:"Justice",s:"justice",k:"truth · fairness · consequence",u:"Weigh it honestly and sign your name to the result; what is fair will also prove to be wise.",rk:"unfairness · evasion · bias",r:"An account is being kept crooked, by you or for you; correct the ledger before it corrects you."},
+{n:"The Hanged Man",s:"the-hanged-man",k:"surrender · new perspective · the pause",u:"Hang loose a while. Seen from upside down, the problem shows the face it has been hiding.",rk:"stalling · martyrdom · resistance",r:"The pause has stopped teaching you anything; either commit fully to waiting, or climb down and act."},
+{n:"Death",s:"death",k:"endings · release · renewal",u:"Something is finished, and clearing it away is the kindest cut. What rots feeds the next planting.",rk:"fear of change · stagnation · delay",r:"You are holding a door shut against an ending that has already happened; let it close so another can open."},
+{n:"Temperance",s:"temperance",k:"balance · moderation · blending",u:"Pour slowly between the two cups; the right mixture is found by patience, not by force.",rk:"excess · discord · impatience",r:"One cup has been filled at the other's expense; restore the measure before you pour again."},
+{n:"The Devil",s:"the-devil",k:"attachment · temptation · habit",u:"Name the chain and it loses half its strength; the lock on this one was never locked.",rk:"release · awareness · recovery",r:"The grip is loosening — keep walking away from the thing that owned your evenings."},
+{n:"The Tower",s:"the-tower",k:"upheaval · revelation · collapse",u:"What falls was built on a fault. Let it fall in one crash rather than prop it through a hundred small ones.",rk:"averted disaster · fear · delay",r:"The crack is visible and the fall can still be managed — clear the weak floor now, on your own terms."},
+{n:"The Star",s:"the-star",k:"hope · healing · inspiration",u:"After the storm, clear water. Pour out what is stale and trust the long, quiet repair.",rk:"discouragement · dullness · doubt",r:"Hope feels thin, but the star has not moved; borrow light from routine until your own returns."},
+{n:"The Moon",s:"the-moon",k:"dreams · illusion · the subconscious",u:"Not everything glimmering is a path. Move slowly, by feel, and let the morning confirm the night.",rk:"clarity · fear released · truth emerging",r:"The fog is lifting; name the fear aloud and watch it shrink to its true size."},
+{n:"The Sun",s:"the-sun",k:"joy · vitality · success",u:"Yes, plainly. Warmth, clarity, and growth are on offer — take the day at face value and enjoy it.",rk:"dimmed joy · overconfidence · delay",r:"The sun is behind one cloud, not gone; do not let a grey morning talk you out of a good plan."},
+{n:"Judgement",s:"judgement",k:"awakening · calling · reckoning",u:"A call is sounding that you have heard before. Answer it this time, and settle the old account as you rise.",rk:"self-doubt · refusal · regret",r:"You are judging yourself by a court that adjourned years ago; hear the call, not the echo."},
+{n:"The World",s:"the-world",k:"completion · wholeness · arrival",u:"The circle closes. Honour what was finished, take the wreath, and begin the next dance from strength.",rk:"loose ends · delay · the near-miss",r:"One stitch remains before the circle closes — finish the small thing and the whole will settle."}];
+</script>
+<script>
+"use strict";
+/* Minor Arcana: per suit, fourteen cards in rank order Ace..King.
+   Each entry: [keywords, upright, reversed keywords, reversed]. */
+const MINORS={
+wands:{name:"Wands",cards:[
+["spark · inspiration · a new venture","A live coal has landed in your hands; start the thing while it is still glowing.","delays · the false start · dampened fire","The spark is real but the kindling is wet — dry the plan before you strike again."],
+["planning · the horizon · two roads","You hold the globe and survey two roads; the choosing, done well, is half the journey.","indecision · fear of the unknown","The map is spread but you will not look up from it; pick the road, or the road will pick you."],
+["expansion · foresight · early returns","Your ships are coming in; the first sails on the horizon say the venture was well aimed.","delays · overreach · frustration","The harbour is fogged and the ships are late, not lost; use the wait to ready the dock."],
+["celebration · homecoming · harmony","A milestone deserves a garland: gather your people and mark how far you have come.","tension at home · postponed joy","The party keeps being postponed by friction under the roof; mend the small rift first."],
+["competition · friction · sparring","Everyone is swinging a staff and no one is landing a blow; treat it as practice, not war.","avoidance · stalemate · cooling tempers","The scuffle is draining you; walk off the field, or call the rules everyone forgot."],
+["victory · recognition · good news","Ride in openly: the work has been seen, and the wreath is honestly earned.","ego · hollow praise · the fall","Applause is late, or lands on the wrong rider; let your record speak and keep riding."],
+["defence · conviction · the high ground","You hold the hill because you believe in it; stand your ground and answer challengers one at a time.","overwhelm · giving up · stubbornness","You are defending every fence at once; choose the one hill that matters and let the rest go."],
+["speed · messages · momentum","Everything moves at once now; send the message, book the ticket, strike while the wind is with you.","delays · mixed signals · haste","The arrows are landing in the wrong field; slow the volley and aim each one."],
+["resilience · the last push · wariness","One more hill, and you are nearer the end than the beginning; lean on your staff and finish.","exhaustion · suspicion · stubborn defence","You are guarding a gate the war has already left; lower the staff and rest."],
+["burden · responsibility · overload","You are carrying the whole bundle yourself; it will arrive, but your back is keeping the accounts.","release · delegation · collapse","Set half the bundle down before it sets you down; not every stick in it is yours."],
+["enthusiasm · news · exploration","A messenger with bright eyes: say yes to the small adventure and learn it by doing.","haste · scattered starts · poor news","Enthusiasm is outrunning sense; let the idea sleep one night before you announce it."],
+["adventure · boldness · haste","Charge now and correct the course at a gallop; this is a season for motion, not maps.","recklessness · delays · scattered energy","The horse is rearing, not running; bold is good, blind is expensive."],
+["confidence · warmth · determination","Lead by being visibly yourself; your fire, kept steady, warms the whole room.","jealousy · insecurity · domineering heat","The flame is flickering between bravado and doubt; tend your own hearth before lighting others'."],
+["leadership · vision · charisma","Take the long view and set the direction; others are waiting for someone to mean it.","impulsiveness · ruthlessness · weak follow-through","Vision without patience burns the crop; slow the burn and finish one field."]]},
+cups:{name:"Cups",cards:[
+["new love · joy · the open heart","The cup is being filled from a clean spring; drink deeply, and let feeling lead for once.","blocked feeling · the empty cup · held grief","The cup is turned down or clogged; empty out the old water before asking for new."],
+["partnership · mutual regard · truce","Two cups, one toast: a meeting of equals is on offer — sign the peace and mean it.","imbalance · broken trust · separation","One cup is fuller than the other; even the measure, or the toast will ring hollow."],
+["friendship · celebration · community","Raise the third cup with friends; joy multiplies exactly as fast as it is shared.","gossip · exclusion · overindulgence","The party has a sour note — a third wheel or a loose tongue; choose your company kindly."],
+["apathy · contemplation · the offered cup","You are staring at three cups and missing the fourth being handed to you; look up.","renewed interest · acceptance · awakening","The fog of boredom is lifting; take the offered cup before it is withdrawn."],
+["loss · regret · the spilled cups","Three cups are spilled, but two still stand behind you; grieve honestly, then turn around.","acceptance · recovery · moving on","You are ready to face the two standing cups; forgiveness — of self first — is the bridge."],
+["nostalgia · childhood · kind gifts","An old street, an old friend, a simpler cup: let the past sweeten the present without moving back in.","living in the past · release · growing up","The old garden gate is sticking; visit the memory, then return to your own house."],
+["choices · fantasy · illusion","Seven cups, and every one is a mirage of the others; choose by what is real, not by what glitters.","clarity · decision · temptation resisted","The fog machine is off; one cup was real all along, and now you can see which."],
+["departure · seeking · leaving behind","Eight cups stacked neatly, and still you walk toward the mountains; some completions are really goodbyes.","fear of change · the return · aimlessness","You keep circling back to the stacked cups; either drink from them honestly or truly leave."],
+["contentment · wishes · satisfaction","The wish card: ask plainly for what would actually content you — it is closer than you think.","greed · dissatisfaction · the hollow wish","The feast is laid but tastes flat; the wish was granted in the wrong flavour — ask again, more honestly."],
+["family joy · harmony · the full table","Every cup at the table is full; this is the happiness that is built, shared, and defended by kindness.","the broken home · discord · crossed values","The table is set but the chairs face outward; gather the household around one honest meal."],
+["sensitivity · a message of feeling · openness","A tender message is coming, or should be sent; speak from the heart and keep it simple.","emotional immaturity · the blocked signal","Feelings are being performed rather than felt; wait until the words are true before sending them."],
+["romance · offers · charm","A rider arrives with a cup and a proposition; enjoy the poetry, and check that the horse is real.","moodiness · empty offers · fond dreams","Sweet words, thin cup; let the offer prove itself in daylight before you drink."],
+["compassion · intuition · calm counsel","You know the water's temperature without being told; trust that knowing, and counsel gently.","insecurity · overwhelm · smothering care","You are absorbing everyone's weather; dry off, and let others hold their own rain."],
+["emotional mastery · diplomacy · calm authority","Steer by a steady heart: feelings acknowledged, and none of them at the wheel.","manipulation · coldness · suppressed feeling","The tide is being managed instead of felt; say the true thing plainly and the water clears."]]}
+};
+MINORS.swords={name:"Swords",cards:[
+["clarity · truth · the breakthrough","One clean cut: the true sentence, said once, clears the whole room.","confusion · harsh words · misused power","The blade is out but the aim is off; get the facts before you swing at the story."],
+["stalemate · truce · the hard choice","Blindfolded and balanced between two blades: you cannot think your way out — choose, or wait in honest stillness.","indecision · too much information · release","The blindfold is slipping; the choice you have been circling is ready to be made."],
+["heartbreak · sorrow · the hard truth","It hurts because it is true; let the rain fall — grief this clean washes rather than stains.","healing · forgiveness · recovery","The swords are coming out one by one; the worst of the weather has passed."],
+["rest · recovery · retreat","Lay the sword down and sleep in the chapel; the battle will keep — your strength will not, unless you rest.","burnout · restlessness · the forced return","You have rested past readiness, or not nearly enough; know which before you rise."],
+["conflict · the hollow victory · sharp tactics","You can win this argument and lose the room; count what the victory costs before collecting the swords.","reconciliation · lingering resentment","The field is quiet but the grudges are armed; lay yours down first and see who follows."],
+["transition · calmer waters · the necessary journey","The boat is loaded and the water ahead is smoother; leave quietly, and do not row back to check the shore.","resistance · baggage · the delayed departure","You are still packing the old shore into the boat; something heavy must be left on the dock."],
+["strategy · discretion · the lone effort","Not every plan improves with an audience; take what you need, quietly, and leave the camp sleeping.","conscience · exposure · turning back","The quiet plan is about to become loud; come clean on your own schedule, not someone else's."],
+["restriction · self-imprisonment · waiting","The bonds are looser than they feel, and the swords guard no one; walk out slowly and test the knots.","release · new perspective · self-acceptance","You have found the gap in the fence; stop rehearsing the escape and take it."],
+["anxiety · sleeplessness · worry","The 3 a.m. council exaggerates everything; write the fears down and let daylight cross-examine them.","recovery · hope · worries easing","The long night is ending; the catastrophe did not arrive, and you may stand down."],
+["rock bottom · the ending · dawn after ruin","It is finished, and finished things cannot fall further; the sky behind the hills is already lightening.","recovery · release · the new beginning","You are getting up from the field at last; leave the swords where they lie."],
+["curiosity · vigilance · sharp questions","Ask the awkward question; a quick mind and a quicker tongue serve you, if aimed with care.","gossip · cynicism · hasty words","Words are being sharpened in private; say less, verify more, and keep receipts."],
+["directness · speed of thought · the charge","Say it straight and move fast; this is a moment for the charge, not the committee.","recklessness · bluntness · scattered thinking","The charge is outrunning the intelligence; rein in until the message matches the facts."],
+["clear sight · independence · candour","She has heard every version of the story and kept the true one; be that honest, that kindly, that exact.","bitterness · cold judgement · isolation","The blade of judgement is turned too often inward, or outward; set it down and ask one kind question."],
+["reason · the authority of mind · fair judgement","Decide from the evidence, in the open, and give your reasons; a clear rule fairly kept is a kindness.","misused intellect · manipulation · cold logic","Cleverness is outrunning wisdom; a true answer delivered cruelly is only half true."]]};
+MINORS.pentacles={name:"Pentacles",cards:[
+["opportunity · seed money · the solid start","A coin in the palm and good soil underfoot; plant it deliberately, and the year turns on it.","the missed chance · poor planning · false security","The coin is offered but the purse has a hole; fix the leak before accepting the gift."],
+["juggling · adaptability · priorities","Two coins, one dance: you can keep both in the air if you keep your feet moving and your humour.","overload · imbalance · dropped balls","One coin too many is in the air; set the least one down on purpose, not by accident."],
+["teamwork · craft · recognition","Good work is a group craft here; bring your skill to the scaffold, and let others' skill raise yours.","discord · poor workmanship · going it alone","The crew is building from different drawings; agree the plan before another stone is laid."],
+["security · holding · conservation","You have built a store worth keeping; guard it — but check that you hold the coins, not the other way round.","generosity · release · financial risk","The grip is loosening, for good or ill; open the hand deliberately and choose what to release."],
+["hardship · exclusion · the lean season","The snow is real and the window is lit; help exists nearer than pride wants to look.","recovery · improvement · welcome","The long cold is breaking; accept the offered shelter — you would offer it to another."],
+["generosity · giving and receiving · fairness","Coins flow both ways across this scale; give cleanly, receive gracefully, and keep the beam level.","debt · strings attached · imbalance","A gift with hooks in it, or a debt quietly compounding; read the terms of kindness carefully."],
+["patience · investment · assessment","The vine is heavy but not ripe; tend it, assess it, and do not harvest early out of nerves.","impatience · wasted effort · re-evaluation","You have watered this row long enough to know; if the yield is poor, replant rather than re-wait."],
+["apprenticeship · diligence · mastery","Bench, tool, coin, repeat: mastery is being built one honest strike at a time. Keep striking.","perfectionism · corner-cutting · boredom","The work has gone stale or sloppy; return to the bench basics, and pride will follow."],
+["abundance · self-sufficiency · earned ease","The garden is yours because you made it; walk it slowly, and enjoy being able to.","overwork · materialism · setback","The garden is lovely and the gate is lonely; wealth that cannot be shared is only storage."],
+["legacy · family security · the long build","Ten coins and three generations under one roof: build for the ones who come after, and let them see you do it.","family dispute · financial loss · short-term thinking","The inheritance is being argued over before it is built; return to the long plan and the whole table."],
+["study · new income · practical news","A student with a coin and a future: learn the trade properly, and the money will follow the skill.","procrastination · poor planning · grand aims","The lesson keeps being postponed; enrol, apply, or open the book — today, badly, beats tomorrow, perfectly."],
+["reliability · routine · steady work","Slow horse, straight road, every delivery made: this is how empires of any size actually get built.","stubbornness · stagnation · work without rest","The routine has become a rut with good references; vary one thing and keep the rest."],
+["resourcefulness · practical nurture · the craft of home","She runs a house like a garden and a budget like a story; be that capable, and that kind, at once.","imbalance · smothering practicality · neglect of self","You are maintaining everyone else's household but your own; put your name back on the list."],
+["prosperity · enterprise · steady authority","The long build has a master builder: provide well, invest slowly, and let your word be the collateral.","greed · sharp practice · workaholism","The ledger is ruling the house; money is a tool that has started giving orders — take it back."]]};
+</script>
+<script>
+"use strict";
+/* ---------- assemble the 78 ---------- */
+const RANKS=["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+const RSLUG=["ace","two","three","four","five","six","seven","eight","nine","ten","page","knight","queen","king"];
+const RSHORT=["A","2","3","4","5","6","7","8","9","10","P","Kn","Q","K"];
+const DECK=[];
+MAJORS.forEach((c,i)=>DECK.push({n:c.n,s:c.s,k:c.k,u:c.u,rk:c.rk,r:c.r,arc:"Major Arcana",mark:ROMAN[i],suit:null}));
+for(const sk of ["wands","cups","swords","pentacles"]){
+  const suit=MINORS[sk];
+  suit.cards.forEach((m,i)=>DECK.push({
+    n:RANKS[i]+" of "+suit.name, s:RSLUG[i]+"-of-"+sk,
+    k:m[0],u:m[1],rk:m[2],r:m[3], arc:suit.name, mark:RSHORT[i], suit:sk}));
+}
+/* ---------- card faces ---------- */
+function tileHTML(c){
+  const big=c.suit?SUITSVG[c.suit]:c.mark;
+  return `<div class="tile"><div class="arc">${c.arc}</div><div class="big">${big}</div><div class="fname">${c.n}</div></div>`;
+}
+function faceHTML(c){
+  return `<div class="frontIn">${tileHTML(c)}<img src="art/${c.s}.png" alt="" loading="lazy" onerror="this.remove()"></div>`;
+}
+function slotHTML(pos,sub){
+  return `<div class="flip"><div class="face back">${BACKSVG}</div><div class="face front"></div></div>`+
+         `<div class="pos">${pos}${sub?`<small>${sub}</small>`:""}</div>`;
+}
+/* ---------- state & dealing ---------- */
+let dealt=[], spreadType="three";
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setStatus(html){$("#status").innerHTML=html}
+function deal(type){
+  spreadType=type;
+  const R=$("#reading"); R.className="reading"; R.innerHTML=""; dealt=[];
+  const draw=n=>shuffle(DECK).slice(0,n).map(c=>({c,rev:Math.random()<0.30,up:false}));
+  const mk=(parent,pos,sub,cls)=>{
+    const d=document.createElement("div"); d.className="slot "+(cls||"");
+    d.innerHTML=slotHTML(pos,sub); parent.appendChild(d); return d;};
+  const bind=(el,entry,posLabel)=>{
+    el.addEventListener("click",()=>{
+      if(!entry.up){entry.up=true; el.classList.add("up");
+        el.querySelector(".face.front").innerHTML=faceHTML(entry.c);
+        if(entry.rev)el.classList.add("rev");
+        setStatus(`<b>${entry.c.n}</b>${entry.rev?" — reversed":""} in ${posLabel}. Tap it again to read it.`);
+      } else openPanel(entry.c,entry.rev,posLabel);
+    });};
+  if(type==="one"){
+    R.classList.add("spread-one"); dealt=draw(1);
+    bind(mk(R,"The Card of the Day",""),dealt[0],"the Card of the Day");
+    setStatus("One card, face down. <b>Tap it to turn it over.</b>");
+  } else if(type==="three"){
+    R.classList.add("spread-three"); dealt=draw(3);
+    const P=[["Past","what lies behind"],["Present","where you stand"],["Future","what approaches"]];
+    dealt.forEach((e,i)=>bind(mk(R,P[i][0],P[i][1]),e,P[i][0]));
+    setStatus("Past · Present · Future, face down. <b>Tap a card to turn it.</b>");
+  } else { /* celtic cross */
+    const wrap=document.createElement("div"); wrap.className="cross-wrap"; R.appendChild(wrap);
+    const cross=document.createElement("div"); cross.className="cross"; wrap.appendChild(cross);
+    const staff=document.createElement("div"); staff.className="staff"; wrap.appendChild(staff);
+    dealt=draw(10);
+    const cells={};
+    const cmk=(parent,pos,sub,cls)=>{const el=mk(parent,pos,sub,cls);cells[pos]=el;return el};
+    cmk(cross,"5 · Crown","what crowns it","c-crown");
+    cmk(cross,"4 · Recent Past","passing away","c-past");
+    const center=cmk(cross,"1 · Present","the heart of it","c-center");
+    cmk(cross,"6 · Near Future","approaching","c-future");
+    cmk(cross,"3 · Foundation","what lies beneath","c-found");
+    const chal=document.createElement("div"); chal.className="slot challenge";
+    chal.innerHTML=slotHTML("",""); chal.querySelector(".pos").remove();
+    center.appendChild(chal);
+    ["10 · Outcome","9 · Hopes & Fears","8 · Environment","7 · Self"].forEach(p=>cmk(staff,p,""));
+    const labels=["Present","Challenge","Foundation","Recent Past","Crown","Near Future","Self","Environment","Hopes & Fears","Outcome"];
+    const els=[center,chal,cells["3 · Foundation"],cells["4 · Recent Past"],cells["5 · Crown"],cells["6 · Near Future"],
+               cells["7 · Self"],cells["8 · Environment"],cells["9 · Hopes & Fears"],cells["10 · Outcome"]];
+    dealt.forEach((e,i)=>bind(els[i],e,labels[i]));
+    setStatus("The Celtic Cross, face down — the Challenge lies across the Present. <b>Tap a card to turn it.</b>");
+  }
+}
+/* ---------- meaning panel ---------- */
+function openPanel(c,rev,posLabel,galleryMode){
+  $("#pName").textContent=c.n;
+  $("#pMeta").textContent=(posLabel?posLabel+" · ":"")+(rev?"Reversed":"Upright")+" · "+c.arc;
+  $("#pKw").textContent=rev?c.rk:c.k;
+  $("#pMean").textContent=rev?c.r:c.u;
+  const pf=$("#pFace"); pf.innerHTML=faceHTML(c);
+  $(".panel").classList.toggle("rev",!!rev);
+  const rb=$("#pRevBlock");
+  if(galleryMode&&!rev){ $("#pRevKw").textContent=c.rk; $("#pRevMean").textContent=c.r; rb.hidden=false; }
+  else rb.hidden=true;
+  $("#panelWrap").hidden=false;
+}
+function closePanel(){$("#panelWrap").hidden=true}
+$("#pClose").addEventListener("click",closePanel);
+$("#panelWrap").addEventListener("click",e=>{if(e.target.id==="panelWrap")closePanel()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel()});
+/* ---------- gallery ---------- */
+(function(){
+  const G=$("#gallery");
+  DECK.forEach(c=>{
+    const b=document.createElement("button"); b.className="gcard";
+    b.innerHTML=`<span class="gface">${faceHTML(c)}</span><span class="gname">${c.n}</span>`;
+    b.addEventListener("click",()=>openPanel(c,false,"The Deck",true));
+    G.appendChild(b);
+  });
+})();
+/* ---------- controls ---------- */
+$("#btnOne").addEventListener("click",()=>deal("one"));
+$("#btnThree").addEventListener("click",()=>deal("three"));
+$("#btnCross").addEventListener("click",()=>deal("cross"));
+$("#btnNew").addEventListener("click",()=>deal(spreadType));
+deal("three");
+</script>
+</body>
+</html>
