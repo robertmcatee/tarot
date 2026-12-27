@@ -33,9 +33,11 @@ Gospels. (House usage: "Insular," not "Celtic.")
 
 ## Production
 - Generate portrait (the generator's native output is 1408×1760, 4:5);
-  process with `~/workspace/tarot-process.py`: trim the vellum bands to
-  the painting's own edge, scale the painting to fill a 1200×1500 (4:5)
-  canvas, palette-quantise to 192 colours, save as `art/<slug>.png`.
+  process with `~/workspace/tarot-process.py`: trim to the painting's
+  own edge (fraction-based detection), then resize the painting itself
+  to exactly 1200×1500 (4:5) so every painting fills its frame
+  edge-to-edge — no padding, no bands — palette-quantise to 192 colours,
+  save as `art/<slug>.png`.
   Every card's painting must fill the frame — the 2026-12-27 fault was
   padding 4:5 paintings into 2:3 files, which left them floating at
   uneven heights; the deck's shape is 4:5 because the art is.
