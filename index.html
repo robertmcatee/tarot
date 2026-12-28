@@ -306,7 +306,7 @@ let DECK_ID="iona";
 try{ const saved=localStorage.getItem("tarot-deck"); if(saved==="winchester"||saved==="iona"||saved==="woodbridge"||saved==="pasvalys") DECK_ID=saved; }catch(e){}
 const DECK_NAMES={"woodbridge":"Woodbridge","iona":"Iona","winchester":"Winchester","pasvalys":"Pasvalys"};
 function faceHTML(c){
-  return `<div class="frontIn">${tileHTML(c)}<img src="art/${DECK_ID}/${c.s}.webp?v=22" alt="" loading="lazy" onerror="this.remove()"></div>`;
+  return `<div class="frontIn">${tileHTML(c)}<img src="art/${DECK_ID}/${c.s}.webp?v=23" alt="" loading="lazy" onerror="this.remove()"></div>`;
 }
 function slotHTML(pos,sub){
   return `<div class="flip"><div class="face back">${BACKSVG}</div><div class="face front"></div></div>`+
