@@ -2,24 +2,28 @@
 
 ## Card specification (every deck, no exceptions)
 
-Written 2026-12-27, after three decks shipped at three different frame
-widths for want of it. Every deck build conforms to this, and the
-pre-ship check measures every deck against it — a deck is never
-verified only against itself.
+The definitive spec, adopted 2026-12-27 at Robert's ruling after three
+decks shipped at 4:5 in three different frame widths. Every deck build
+conforms to this, and the pre-ship check measures every deck against
+it — a deck is never verified only against itself.
 
-- Card: 1200 × 1500 px (4 wide by 5 tall).
-- The frame spans the FULL width of the card — its outer edge at the
-  card's edges, no margin of blank page at the sides. (Measured span
-  1185–1200 across decks; a frame painted narrow on its page is
-  regenerated, never placed small.)
-- The frame is centred: top margin equals bottom margin.
+- Proportion 7:12 — the standard tarot size (70 × 120 mm). Card
+  master 1120 × 1920 px; generation at 1120 × 1920.
+- The frame is full-bleed: its outer edge at the card's edge on all
+  four sides, no margin of blank page anywhere. A frame painted
+  narrow on its page is regenerated, never placed small.
 - One master frame per deck, composited in code over every scene;
   border pixel-identical across the deck (verified: max diff 0).
+  The window of each deck's master frame is measured and recorded
+  in that deck's section below before scenes are generated.
 - Scenes are generated inside the frame and composed to fit its
   window; a scene that spills and loses an element is repainted,
   never merely cropped.
-- Pre-ship: measure the frame span of one card from EVERY deck with
-  the same detector and compare the numbers before pushing.: Hiberno-Saxon (Insular)
+- The app presents every card at 7:12 — spread, gallery and panel
+  containers all carry the proportion; the image sits flush.
+- Pre-ship: census of 78 files at exactly 1120 × 1920; border diff
+  0; the frame span of one card from EVERY deck measured with the
+  same detector and compared; full-size cards read before pushing.: Hiberno-Saxon (Insular)
 
 Ruled by Robert, 2026-12-27. The deck is painted as Hiberno-Saxon Insular
 manuscript illumination — the manner of the Book of Kells and the Lindisfarne
@@ -80,29 +84,26 @@ and the page remembers the choice. Art lives under `art/<deck>/`.
   c. 1000, the manner of the Benedictional of St Æthelwold: a feathery
   acanthus border in gold, deep blue, crimson and soft green with birds
   among the leaves; scenes of graceful figures with wind-blown fluttering
-  drapery, fine ink line and soft colour washes. Construction, settled
-  2026-12-27 after the generated borders drifted: scenes are generated
-  inside the frame, then each scene is cut out of its own repainted frame
-  and the ONE master acanthus frame is laid over it in code — the border
-  is the same pixels on all 78 cards (verified: max border diff 0),
-  scenes whole, cards 1200x1500. The same rule governs any future deck:
-  a generator never holds a border; one master frame, composited.
+  drapery, fine ink line and soft colour washes. Master frame window:
+  (256, 250)–(865, 1682) of 1120×1920.
 - **Old Saxon** — `art/old-saxon/`. The earliest Anglo-Saxon manner,
   c. 680, before the Insular flowering: Sutton Hoo metalwork made into a
   frame — gold Style II ribbon beasts with garnet-red cloisonné insets
   and blue-and-white millefiori chequer edging on a deep purple ground,
   garnet bosses at the corners. Scenes stiff and iconic: frontal or
   strict profile, large heads, drapery as patterned panels, flat grounds
-  of purple, gold and deep blue in bands. The frame stands at full card
-  proportions, 4 wide by 5 tall, its window filling the card like the
-  other decks'. (A first frame came out tall and narrow, 9:16; the deck
-  built on it was replaced the same day, 2026-12-27, by this wider
-  frame and a full regeneration.) Same settled construction: scenes
-  generated inside the frame and composed to fit its window — a scene
-  that spills and loses an element is repainted, never merely cropped —
-  then cut from their own repainted frames, the one master frame
-  composited in code, centred with equal top and bottom margins, border
-  identical on all 78 (verified: max border diff 0).
+  of purple, gold and deep blue in bands. Master frame window:
+  (262, 262)–(864, 1665) of 1120×1920.
+
+All three decks were rebuilt on 2026-12-27 to the Card Specification
+above (7:12, 1120×1920, full-bleed frames), replacing the first 4:5
+builds. Hiberno-Saxon master frame window: (239, 266)–(880, 1654).
+Construction for every deck: scenes generated inside the frame and
+composed to fit its window — a scene that spills and loses an element
+is repainted, never merely cropped — then cut from their own repainted
+frames, the one master frame composited in code; a generator never
+holds a border. Border identical on all 78 of each deck (verified:
+max border diff 0); census 78 × (1120×1920) per deck.
 
 Deck order in the switcher is the order of the schools: Old Saxon,
 Hiberno-Saxon, Winchester.
