@@ -136,3 +136,21 @@ crosses. Robert named the deck for the art itself (2026-12-27).
 Window (fractions of the card): left 0.22054, top 0.20104, right
 0.78125, bottom 0.80052. Art lives in art/karpiniai/. In the switcher
 it stands after Winchester.
+
+
+## Aztec manner — Sveshnikov (ruled 2026-12-27)
+
+The Aztec deck is painted in the manner of V. M. Sveshnikov's
+"Maya" playing cards (Colour Printing Plant, St Petersburg, 1975):
+richly detailed archaeological illustration, fine ink line, deep
+saturated polychrome — turquoise, jade, ochre, cochineal red —
+figures in exact Mexica regalia, carved stone and featherwork
+densely worked, but for the Aztec empire, not the Maya. The Codex
+Borgia frame and samples made earlier on 2026-12-27 are superseded
+and are not the deck. New master frame: turquoise-mosaic feathered
+serpents, sun discs and skull medallions on stepped-fret panels,
+quetzal featherwork at the corners. Window (fractions of the card):
+left 0.23036, top 0.14792, right 0.77143, bottom 0.85312. The
+translation rule stands: every scene in Mexica terms, nothing
+European. Sample of record: The Fool — a merchant's son on the
+causeway, Tenochtitlan across the lake.
