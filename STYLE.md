@@ -109,3 +109,17 @@ max border diff 0); census 78 × (1120×1920) per deck.
 
 Deck order in the switcher is the order of the schools: Anglo-Saxon,
 Insular, Winchester.
+
+## The deck programme — family heritages first (settled 2026-12-27)
+
+The decks to build, in order, cover the family's heritages before any
+other manner is taken up: Aztec (Mexican, c. 1500, underway);
+Jacobean (English, c. 1603–25, crewelwork); Fraktur (German);
+Mozarabic (Spanish, the Beatus manuscripts); Lithuanian (karpiniai
+cut-paper); Habana (Cuban, cigar lithography); American (album-quilt
+appliqué). Already built: Anglo-Saxon (English, c. 680), Insular
+(Irish, c. 800), Winchester (English, c. 1000). Scottish is not a
+family heritage — McAtee is an Irish name, Mac an tSaoi of Oriel; the
+tartan is a modern registered sett, a taste, not a lineage — and no
+Scottish deck is in the programme. Carolingian, Romanesque, Gothic,
+Marseille and Talavera wait until the heritage set is complete.
