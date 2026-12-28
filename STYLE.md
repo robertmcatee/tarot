@@ -106,6 +106,10 @@ is repainted, never merely cropped — then cut from their own repainted
 frames, the one master frame composited in code; a generator never
 holds a border. Border identical on all 78 of each deck (verified:
 max border diff 0); census 78 × (1120×1920) per deck.
+Ship format: WebP quality 75 at the full 1120×1920 (ruled
+2026-12-27 after the PNG build reached 4.1 MB per card — WebP q75
+averages ~0.6 MB with no visible loss at screen size; PNG masters
+are a build intermediate only, never shipped).
 
 Deck names ruled by Robert, 2026-12-27: the decks are named for
 places — Woodbridge, Iona, Winchester, Pasvalys. The manner names
