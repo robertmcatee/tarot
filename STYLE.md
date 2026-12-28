@@ -1,4 +1,25 @@
-# Tarot — Style of Record: Hiberno-Saxon (Insular)
+# Tarot — Style of Record
+
+## Card specification (every deck, no exceptions)
+
+Written 2026-12-27, after three decks shipped at three different frame
+widths for want of it. Every deck build conforms to this, and the
+pre-ship check measures every deck against it — a deck is never
+verified only against itself.
+
+- Card: 1200 × 1500 px (4 wide by 5 tall).
+- The frame spans the FULL width of the card — its outer edge at the
+  card's edges, no margin of blank page at the sides. (Measured span
+  1185–1200 across decks; a frame painted narrow on its page is
+  regenerated, never placed small.)
+- The frame is centred: top margin equals bottom margin.
+- One master frame per deck, composited in code over every scene;
+  border pixel-identical across the deck (verified: max diff 0).
+- Scenes are generated inside the frame and composed to fit its
+  window; a scene that spills and loses an element is repainted,
+  never merely cropped.
+- Pre-ship: measure the frame span of one card from EVERY deck with
+  the same detector and compare the numbers before pushing.: Hiberno-Saxon (Insular)
 
 Ruled by Robert, 2026-12-27. The deck is painted as Hiberno-Saxon Insular
 manuscript illumination — the manner of the Book of Kells and the Lindisfarne
