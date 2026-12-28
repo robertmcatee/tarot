@@ -136,6 +136,7 @@ footer{margin-top:44px;border-top:1.5px solid var(--indigo3);padding-top:14px;di
     <button class="btn deckbtn" id="deckOS" type="button">Anglo-Saxon</button>
     <button class="btn deckbtn" id="deckHS" type="button">Insular</button>
     <button class="btn deckbtn" id="deckW" type="button">Winchester</button>
+    <button class="btn deckbtn" id="deckK" type="button">Karpiniai</button>
   </div>
   <div class="controls">
     <button class="btn" id="btnOne">Draw one</button>
@@ -302,10 +303,10 @@ function tileHTML(c){
   return `<div class="tile"><div class="arc">${c.arc}</div><div class="big${!c.suit&&c.mark.length>3?' long':''}">${big}</div><div class="fname">${c.n}</div></div>`;
 }
 let DECK_ID="insular";
-try{ const saved=localStorage.getItem("tarot-deck"); if(saved==="winchester"||saved==="insular"||saved==="anglo-saxon") DECK_ID=saved; }catch(e){}
-const DECK_NAMES={"anglo-saxon":"Anglo-Saxon","insular":"Insular","winchester":"Winchester"};
+try{ const saved=localStorage.getItem("tarot-deck"); if(saved==="winchester"||saved==="insular"||saved==="anglo-saxon"||saved==="karpiniai") DECK_ID=saved; }catch(e){}
+const DECK_NAMES={"anglo-saxon":"Anglo-Saxon","insular":"Insular","winchester":"Winchester","karpiniai":"Karpiniai"};
 function faceHTML(c){
-  return `<div class="frontIn">${tileHTML(c)}<img src="art/${DECK_ID}/${c.s}.png?v=16" alt="" loading="lazy" onerror="this.remove()"></div>`;
+  return `<div class="frontIn">${tileHTML(c)}<img src="art/${DECK_ID}/${c.s}.png?v=17" alt="" loading="lazy" onerror="this.remove()"></div>`;
 }
 function slotHTML(pos,sub){
   return `<div class="flip"><div class="face back">${BACKSVG}</div><div class="face front"></div></div>`+
@@ -396,7 +397,7 @@ function setDeck(id){
   DECK_ID=id;
   try{ localStorage.setItem("tarot-deck",id); }catch(e){}
   document.querySelectorAll(".frontIn img").forEach(im=>{
-    im.src=im.src.replace(/art\/(anglo-saxon|insular|winchester)\//,"art/"+id+"/");
+    im.src=im.src.replace(/art\/(anglo-saxon|insular|winchester|karpiniai)\//,"art/"+id+"/");
   });
   $("#deckHand").textContent=DECK_NAMES[id];
   markDeckButtons();
@@ -406,11 +407,13 @@ function markDeckButtons(){
   $("#deckOS").classList.toggle("on",DECK_ID==="anglo-saxon");
   $("#deckHS").classList.toggle("on",DECK_ID==="insular");
   $("#deckW").classList.toggle("on",DECK_ID==="winchester");
+  $("#deckK").classList.toggle("on",DECK_ID==="karpiniai");
   $("#deckHand").textContent=DECK_NAMES[DECK_ID];
 }
 $("#deckOS").addEventListener("click",()=>setDeck("anglo-saxon"));
 $("#deckHS").addEventListener("click",()=>setDeck("insular"));
 $("#deckW").addEventListener("click",()=>setDeck("winchester"));
+$("#deckK").addEventListener("click",()=>setDeck("karpiniai"));
 markDeckButtons();
 /* ---------- controls ---------- */
 $("#btnOne").addEventListener("click",()=>deal("one"));

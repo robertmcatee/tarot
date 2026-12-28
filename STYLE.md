@@ -123,3 +123,16 @@ family heritage — McAtee is an Irish name, Mac an tSaoi of Oriel; the
 tartan is a modern registered sett, a taste, not a lineage — and no
 Scottish deck is in the programme. Carolingian, Romanesque, Gothic,
 Marseille and Talavera wait until the heritage set is complete.
+
+## Fourth deck: Karpiniai (built 2026-12-27)
+
+Lithuanian karpiniai paper cutting: symmetrical white cut-paper lace
+— a Tree of Life of curling stems, tulips, birds and stars with
+geometric sash-pattern bands — on a deep indigo-black ground; scenes
+cut in layered silhouettes, white work over soft red and pale gold
+underlayers, in Lithuanian folk dress with wooden farmhouses, carved
+crosses and pines. Death is Giltinė with her scythe among the carved
+crosses. Robert named the deck for the art itself (2026-12-27).
+Window (fractions of the card): left 0.22054, top 0.20104, right
+0.78125, bottom 0.80052. Art lives in art/karpiniai/. In the switcher
+it stands after Winchester.
