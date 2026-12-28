@@ -25,7 +25,7 @@ it — a deck is never verified only against itself.
   0; the frame span of one card from EVERY deck measured with the
   same detector and compared; full-size cards read before pushing.
 
-## First deck: Insular
+## First deck: Iona (Insular manner)
 
 Ruled by Robert, 2026-12-27. The deck is painted as Insular
 manuscript illumination — the manner of the Book of Kells and the Lindisfarne
@@ -80,7 +80,7 @@ Every card is generated inside the one master frame (frame 2): the frame image i
 The site carries more than one deck; the reader picks with the Deck switch
 and the page remembers the choice. Art lives under `art/<deck>/`.
 
-- **Insular** — `art/insular/`. The Insular deck above: knotwork
+- **Iona** — `art/iona/`. The Insular deck above: knotwork
   frame, Kells/Lindisfarne manner.
 - **Winchester** — `art/winchester/`. Anglo-Saxon Winchester school,
   c. 1000, the manner of the Benedictional of St Æthelwold: a feathery
@@ -88,7 +88,7 @@ and the page remembers the choice. Art lives under `art/<deck>/`.
   among the leaves; scenes of graceful figures with wind-blown fluttering
   drapery, fine ink line and soft colour washes. Master frame window:
   (256, 250)–(865, 1682) of 1120×1920.
-- **Anglo-Saxon** — `art/anglo-saxon/`. The earliest Anglo-Saxon manner,
+- **Woodbridge** — `art/woodbridge/`. The earliest Anglo-Saxon manner,
   c. 680, before the Insular flowering: Sutton Hoo metalwork made into a
   frame — gold Style II ribbon beasts with garnet-red cloisonné insets
   and blue-and-white millefiori chequer edging on a deep purple ground,
@@ -107,8 +107,11 @@ frames, the one master frame composited in code; a generator never
 holds a border. Border identical on all 78 of each deck (verified:
 max border diff 0); census 78 × (1120×1920) per deck.
 
-Deck order in the switcher is the order of the schools: Anglo-Saxon,
-Insular, Winchester.
+Deck names ruled by Robert, 2026-12-27: the decks are named for
+places — Woodbridge, Iona, Winchester, Pasvalys. The manner names
+(Anglo-Saxon, Insular, Winchester school, Karpiniai) name the
+styles, not the decks. Deck order in the switcher is the order of
+the schools: Woodbridge, Iona, Winchester, Pasvalys.
 
 ## The deck programme — family heritages first (settled 2026-12-27)
 
@@ -117,14 +120,14 @@ other manner is taken up: Aztec (Mexican, c. 1500, underway);
 Jacobean (English, c. 1603–25, crewelwork); Fraktur (German);
 Mozarabic (Spanish, the Beatus manuscripts); Lithuanian (karpiniai
 cut-paper); Habana (Cuban, cigar lithography); American (album-quilt
-appliqué). Already built: Anglo-Saxon (English, c. 680), Insular
+appliqué). Already built: Woodbridge (Anglo-Saxon, English, c. 680), Iona (Insular
 (Irish, c. 800), Winchester (English, c. 1000). Scottish is not a
 family heritage — McAtee is an Irish name, Mac an tSaoi of Oriel; the
 tartan is a modern registered sett, a taste, not a lineage — and no
 Scottish deck is in the programme. Carolingian, Romanesque, Gothic,
 Marseille and Talavera wait until the heritage set is complete.
 
-## Fourth deck: Karpiniai (built 2026-12-27)
+## Fourth deck: Pasvalys (Karpiniai manner; built 2026-12-27)
 
 Lithuanian karpiniai paper cutting: symmetrical white cut-paper lace
 — a Tree of Life of curling stems, tulips, birds and stars with
@@ -134,7 +137,7 @@ underlayers, in Lithuanian folk dress with wooden farmhouses, carved
 crosses and pines. Death is Giltinė with her scythe among the carved
 crosses. Robert named the deck for the art itself (2026-12-27).
 Window (fractions of the card): left 0.22054, top 0.20104, right
-0.78125, bottom 0.80052. Art lives in art/karpiniai/. In the switcher
+0.78125, bottom 0.80052. Art lives in art/pasvalys/. In the switcher
 it stands after Winchester.
 
 
