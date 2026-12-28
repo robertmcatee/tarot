@@ -23,9 +23,11 @@ it — a deck is never verified only against itself.
   containers all carry the proportion; the image sits flush.
 - Pre-ship: census of 78 files at exactly 1120 × 1920; border diff
   0; the frame span of one card from EVERY deck measured with the
-  same detector and compared; full-size cards read before pushing.: Hiberno-Saxon (Insular)
+  same detector and compared; full-size cards read before pushing.
 
-Ruled by Robert, 2026-12-27. The deck is painted as Hiberno-Saxon Insular
+## First deck: Insular
+
+Ruled by Robert, 2026-12-27. The deck is painted as Insular
 manuscript illumination — the manner of the Book of Kells and the Lindisfarne
 Gospels. (House usage: "Insular," not "Celtic.")
 
@@ -78,7 +80,7 @@ Every card is generated inside the one master frame (frame 2): the frame image i
 The site carries more than one deck; the reader picks with the Deck switch
 and the page remembers the choice. Art lives under `art/<deck>/`.
 
-- **Hiberno-Saxon** — `art/hiberno-saxon/`. The Insular deck above: knotwork
+- **Insular** — `art/insular/`. The Insular deck above: knotwork
   frame, Kells/Lindisfarne manner.
 - **Winchester** — `art/winchester/`. Anglo-Saxon Winchester school,
   c. 1000, the manner of the Benedictional of St Æthelwold: a feathery
@@ -86,7 +88,7 @@ and the page remembers the choice. Art lives under `art/<deck>/`.
   among the leaves; scenes of graceful figures with wind-blown fluttering
   drapery, fine ink line and soft colour washes. Master frame window:
   (256, 250)–(865, 1682) of 1120×1920.
-- **Old Saxon** — `art/old-saxon/`. The earliest Anglo-Saxon manner,
+- **Anglo-Saxon** — `art/anglo-saxon/`. The earliest Anglo-Saxon manner,
   c. 680, before the Insular flowering: Sutton Hoo metalwork made into a
   frame — gold Style II ribbon beasts with garnet-red cloisonné insets
   and blue-and-white millefiori chequer edging on a deep purple ground,
@@ -97,7 +99,7 @@ and the page remembers the choice. Art lives under `art/<deck>/`.
 
 All three decks were rebuilt on 2026-12-27 to the Card Specification
 above (7:12, 1120×1920, full-bleed frames), replacing the first 4:5
-builds. Hiberno-Saxon master frame window: (239, 266)–(880, 1654).
+builds. Insular master frame window: (239, 266)–(880, 1654).
 Construction for every deck: scenes generated inside the frame and
 composed to fit its window — a scene that spills and loses an element
 is repainted, never merely cropped — then cut from their own repainted
@@ -105,5 +107,5 @@ frames, the one master frame composited in code; a generator never
 holds a border. Border identical on all 78 of each deck (verified:
 max border diff 0); census 78 × (1120×1920) per deck.
 
-Deck order in the switcher is the order of the schools: Old Saxon,
-Hiberno-Saxon, Winchester.
+Deck order in the switcher is the order of the schools: Anglo-Saxon,
+Insular, Winchester.

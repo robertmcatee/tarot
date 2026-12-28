@@ -133,8 +133,8 @@ footer{margin-top:44px;border-top:1.5px solid var(--indigo3);padding-top:14px;di
 
   <div class="decks" role="group" aria-label="Choose a deck">
     <span class="dlab">Deck</span>
-    <button class="btn deckbtn" id="deckOS" type="button">Old Saxon</button>
-    <button class="btn deckbtn" id="deckHS" type="button">Hiberno-Saxon</button>
+    <button class="btn deckbtn" id="deckOS" type="button">Anglo-Saxon</button>
+    <button class="btn deckbtn" id="deckHS" type="button">Insular</button>
     <button class="btn deckbtn" id="deckW" type="button">Winchester</button>
   </div>
   <div class="controls">
@@ -150,7 +150,7 @@ footer{margin-top:44px;border-top:1.5px solid var(--indigo3);padding-top:14px;di
   <section class="gallery">
     <h2>La Baraja — The Deck</h2>
     <p class="sub">All seventy-eight, majors first, then the four suits — every one painted
-    in the <span id="deckHand">Hiberno-Saxon</span> hand. Tap any card to read it.</p>
+    in the <span id="deckHand">Insular</span> hand. Tap any card to read it.</p>
     <div class="ggrid" id="gallery"></div>
   </section>
 
@@ -301,11 +301,11 @@ function tileHTML(c){
   const big=c.suit?SUITSVG[c.suit]:c.mark;
   return `<div class="tile"><div class="arc">${c.arc}</div><div class="big${!c.suit&&c.mark.length>3?' long':''}">${big}</div><div class="fname">${c.n}</div></div>`;
 }
-let DECK_ID="hiberno-saxon";
-try{ const saved=localStorage.getItem("tarot-deck"); if(saved==="winchester"||saved==="hiberno-saxon"||saved==="old-saxon") DECK_ID=saved; }catch(e){}
-const DECK_NAMES={"old-saxon":"Old Saxon","hiberno-saxon":"Hiberno-Saxon","winchester":"Winchester"};
+let DECK_ID="insular";
+try{ const saved=localStorage.getItem("tarot-deck"); if(saved==="winchester"||saved==="insular"||saved==="anglo-saxon") DECK_ID=saved; }catch(e){}
+const DECK_NAMES={"anglo-saxon":"Anglo-Saxon","insular":"Insular","winchester":"Winchester"};
 function faceHTML(c){
-  return `<div class="frontIn">${tileHTML(c)}<img src="art/${DECK_ID}/${c.s}.png?v=15" alt="" loading="lazy" onerror="this.remove()"></div>`;
+  return `<div class="frontIn">${tileHTML(c)}<img src="art/${DECK_ID}/${c.s}.png?v=16" alt="" loading="lazy" onerror="this.remove()"></div>`;
 }
 function slotHTML(pos,sub){
   return `<div class="flip"><div class="face back">${BACKSVG}</div><div class="face front"></div></div>`+
@@ -396,20 +396,20 @@ function setDeck(id){
   DECK_ID=id;
   try{ localStorage.setItem("tarot-deck",id); }catch(e){}
   document.querySelectorAll(".frontIn img").forEach(im=>{
-    im.src=im.src.replace(/art\/(old-saxon|hiberno-saxon|winchester)\//,"art/"+id+"/");
+    im.src=im.src.replace(/art\/(anglo-saxon|insular|winchester)\//,"art/"+id+"/");
   });
   $("#deckHand").textContent=DECK_NAMES[id];
   markDeckButtons();
   buildGallery();
 }
 function markDeckButtons(){
-  $("#deckOS").classList.toggle("on",DECK_ID==="old-saxon");
-  $("#deckHS").classList.toggle("on",DECK_ID==="hiberno-saxon");
+  $("#deckOS").classList.toggle("on",DECK_ID==="anglo-saxon");
+  $("#deckHS").classList.toggle("on",DECK_ID==="insular");
   $("#deckW").classList.toggle("on",DECK_ID==="winchester");
   $("#deckHand").textContent=DECK_NAMES[DECK_ID];
 }
-$("#deckOS").addEventListener("click",()=>setDeck("old-saxon"));
-$("#deckHS").addEventListener("click",()=>setDeck("hiberno-saxon"));
+$("#deckOS").addEventListener("click",()=>setDeck("anglo-saxon"));
+$("#deckHS").addEventListener("click",()=>setDeck("insular"));
 $("#deckW").addEventListener("click",()=>setDeck("winchester"));
 markDeckButtons();
 /* ---------- controls ---------- */
