@@ -141,19 +141,24 @@ Window (fractions of the card): left 0.22054, top 0.20104, right
 it stands after Winchester.
 
 
-## Aztec manner — Sveshnikov (ruled 2026-12-27)
+## Aztec manner — Sveshnikov, from the deck itself (ruled 2026-12-27)
 
 The Aztec deck is painted in the manner of V. M. Sveshnikov's
-"Maya" playing cards (Colour Printing Plant, St Petersburg, 1975):
-richly detailed archaeological illustration, fine ink line, deep
-saturated polychrome — turquoise, jade, ochre, cochineal red —
-figures in exact Mexica regalia, carved stone and featherwork
-densely worked, but for the Aztec empire, not the Maya. The Codex
-Borgia frame and samples made earlier on 2026-12-27 are superseded
-and are not the deck. New master frame: turquoise-mosaic feathered
-serpents, sun discs and skull medallions on stepped-fret panels,
-quetzal featherwork at the corners. Window (fractions of the card):
-left 0.23036, top 0.14792, right 0.77143, bottom 0.85312. The
-translation rule stands: every scene in Mexica terms, nothing
-European. Sample of record: The Fool — a merchant's son on the
-causeway, Tenochtitlan across the lake.
+"Maya" playing cards (Colour Printing Plant, St Petersburg, 1975),
+applied to the Aztec empire: flat lithographed colour bounded by
+hard black contours, no shading or modelling, a limited palette of
+red, deep blue, gold-ochre, black and a little green on a warm
+cream ground, figures in strict profile with dense flat pattern on
+every garment — the deck is codex-drawn, and so is this one. The
+manner is anchored on the actual cards: a staged reference of the
+1975 courts sits at ~/workspace/sveshnikov-courts.jpg and is passed
+to the generator on every Aztec generation. A first attempt made
+from a written description alone came out as glossy modern fantasy
+and was rejected by Robert; the Codex Borgia frame and samples and
+the description-built Sveshnikov frame before it are all
+superseded. Master frame of record: leopard bands, stepped frets,
+feather plumes and sun-face medallions in the flat manner. Window
+(fractions of the card): left 0.17054, top 0.10781, right 0.82946,
+bottom 0.8901. The translation rule stands: every scene in Mexica
+terms, nothing European. Sample of record: The Fool — a merchant's
+son in profile on the causeway, Tenochtitlan across the lake.
