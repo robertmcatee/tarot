@@ -131,6 +131,16 @@ tartan is a modern registered sett, a taste, not a lineage — and no
 Scottish deck is in the programme. Carolingian, Romanesque, Gothic,
 Marseille and Talavera wait until the heritage set is complete.
 
+## Art-style decks — a second list, taken up over time (2026-12-31)
+
+Alongside the heritage programme, Robert keeps a list of decks in
+named artistic styles, to be built one at a time, not all at once:
+the Visconti–Sforza revival (Milan, c. 1450; samples of record in
+`~/workspace/tarot712/visconti/`) and an Art Nouveau deck in the
+manner of Alphonse Mucha (added 2026-12-31 from the Mucha Foundation
+page Robert sent). Neither displaces the heritage order; each waits
+for its own go-ahead.
+
 ## Fourth deck: Pasvalys (Karpiniai manner; built 2026-12-27)
 
 Lithuanian karpiniai paper cutting: symmetrical white cut-paper lace
