@@ -21,6 +21,9 @@ it — a deck is never verified only against itself.
   never merely cropped.
 - The app presents every card at 7:12 — spread, gallery and panel
   containers all carry the proportion; the image sits flush.
+- The cards are wordless (ruled 2027-01-01): no name or number band
+  on the card — the picture stands alone, as in the Visconti–Sforza
+  originals. The app names each card on screen and in the gallery.
 - Pre-ship: census of 78 files at exactly 1120 × 1920; border diff
   0; the frame span of one card from EVERY deck measured with the
   same detector and compared; full-size cards read before pushing.
